@@ -1,0 +1,239 @@
+* {
+    box-sizing: border-box;
+    padding: 0;
+    margin: 0;
+    font-family: 'Satoshi', sans-serif;
+    scroll-behavior: smooth;
+}
+
+.layout_container {
+    display: grid;
+    width: 100%;
+    height: 100%;
+    grid-template-columns: 1fr 4fr;
+    grid-template-rows: auto;
+    grid-template-areas:
+        "header header"
+        "menu gallery"
+        "footer footer";
+    overflow: hidden;
+}
+
+.layout_container_about {
+    display: grid;
+    width: 100%;
+    height: 100vh;
+    grid-template-columns: 1fr 4fr;
+    grid-template-rows: auto 2fr auto;
+    grid-template-areas:
+        "header header"
+        "menu about"
+        "footer footer";
+    overflow: hidden;
+}
+
+.about {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    grid-area: about;
+    padding-left: 15%;
+    padding-right: 15%;
+    padding-top: 20%;
+    padding-bottom: 20%;
+}
+
+.about h2{
+    font-size: 3rem;
+    font-weight: 900;
+}
+
+.about p{
+    font-size: 1.3rem;
+}
+
+.page_header {
+    display: flex;
+    flex-direction: row;
+    justify-content: start;
+    align-items: center;
+    grid-area: header;
+    background-image: url(./img/header_bg_v2.jpg);
+    background-size: cover;
+    background-position: center;
+    padding-top: 3rem;
+    padding-bottom: 3rem;
+    padding-left: 3rem;
+    gap: 10px;
+    color: white;
+}
+
+.title_container h1{
+    font-weight: 900;
+}
+
+.title_container h2 {
+    font-weight: 300;
+}
+
+.header_logo {
+    font-size: 4rem;
+    border: 4px solid rgb(255, 255, 255);
+    border-radius: 5px;
+}
+
+.menu_container {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: center;
+    grid-area: menu;
+    padding-top: 2rem;
+    padding-bottom: 2rem;
+    gap: 15px;
+    background-color: rgb(148, 34, 34);
+}
+
+.menu_link a{
+    text-decoration: none;
+    color: rgb(184, 184, 184);
+    font-size: 1.5rem;
+    font-weight: 400;
+    transition: font-weight 0.1s ease;
+}
+
+.menu_link a:hover {
+    font-weight: 700;
+    color: white;
+} 
+
+.gallery_container {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    padding: 25px;
+    grid-area: gallery;
+}
+
+.mini_display {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    gap: 5px;
+    max-width: 450px;
+    padding: 35px 15px;
+}
+
+.mini_display h3 {
+    padding-top: 10px;
+    border-bottom: 1px solid grey;
+}
+
+.mini_display img {
+    width: 400px;
+    height: auto;
+    filter: grayscale(100%);
+    opacity: 0.7; 
+    transform: scale(1);
+    transition: filter 0.5s ease, opacity 0.5s ease, transform 0.5s ease;
+}
+
+.mini_display:hover img {
+    filter: grayscale(0%); 
+    transform: scale(1.03);
+    opacity: 1; 
+}
+
+.footer_container {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    grid-area: footer;
+    color: white;
+    background-color: rgb(75, 20, 20);
+    gap: 10px;
+    padding: 40px;
+}
+
+.footer_container h3 {
+    font-size: 2rem;
+}
+
+.info_container {
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+    gap: 15px;
+}
+
+.phone {
+    display: flex;
+    flex-direction: row;
+    gap: 5px;
+}
+
+.location {
+    display: flex;
+    flex-direction: row;
+    gap: 5px;
+}
+
+.socials {
+    display: flex;
+    flex-direction: row;
+    gap: 10px;
+}
+
+.socials a img {
+    width: 25px;
+}
+
+@media (max-width: 768px) {
+     .layout_container {
+        grid-template-columns: 1fr;
+        grid-template-rows: auto;
+        grid-template-areas:
+        "header"
+        "menu"
+        "gallery"
+        "footer";
+    }
+
+    .layout_container_about {
+        height: 100%;
+        grid-template-columns: 1fr;
+        grid-template-rows: auto;
+        grid-template-areas:
+        "header"
+        "menu"
+        "about"
+        "footer";
+    }
+
+    .menu_container {
+        flex-direction: row;
+        justify-content: center;
+        gap: 25px;
+    }
+
+    .info_container {
+        flex-direction: column;
+    }
+}
+
+@media (max-width: 576px) {
+
+   .page_header {
+    justify-content: center;
+    padding-left: 0;
+    font-size: 0.8rem;
+   }
+}
